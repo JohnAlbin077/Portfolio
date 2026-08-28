@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Albin John — Game Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#10121a;
+    --bg-2:#0b0c12;
+    --surface:#191c28;
+    --surface-2:#20243590;
+    --amber:#eab54a;
+    --amber-dim:#8a6a2c;
+    --teal:#4fa993;
+    --teal-dim:#2f5f55;
+    --red:#c9564a;
+    --text:#ece7da;
+    --text-dim:#9997a6;
+    --border:#2f3346;
+    --radius:10px;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Space Grotesk', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--amber); color:#10121a; }
+  a{ color:inherit; }
+  .pixel{ font-family:'Press Start 2P', monospace; }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+  .eyebrow{
+    font-family:'Press Start 2P', monospace;
+    font-size:10px;
+    letter-spacing:.08em;
+    color:var(--amber);
+    margin:0 0 18px;
+    text-transform:uppercase;
+  }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
+  section{ padding:96px 0; position:relative; }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px;
+    background:linear-gradient(180deg, rgba(16,18,26,.92), rgba(16,18,26,0));
+    backdrop-filter:blur(2px);
+  }
+  .topbar .name{ font-weight:600; font-size:14px; letter-spacing:.03em; }
+  .topbar .hp{ display:flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-dim); }
+  .hp-bar{ width:64px; height:6px; border:1px solid var(--border); border-radius:3px; overflow:hidden; background:var(--bg-2); }
+  .hp-fill{ height:100%; width:100%; background:var(--teal); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
+    padding-top:96px;
+    position:relative;
+    overflow:hidden;
+    border-bottom:1px solid var(--border);
+  }
+  #proc-canvas{
+    position:absolute; inset:0; width:100%; height:100%;
+    opacity:.5;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse at 20% 30%, rgba(16,18,26,0) 0%, var(--bg) 78%);
+    pointer-events:none;
+  }
+  .hero-content{ position:relative; z-index:2; max-width:720px; }
+  h1{
+    font-size:clamp(32px, 5vw, 54px);
+    line-height:1.12;
+    margin:0 0 20px;
+    font-weight:700;
+    letter-spacing:-.01em;
+  }
+  h1 .glow{ color:var(--amber); }
+  .hero-sub{
+    font-size:17px;
+    color:var(--text-dim);
+    max-width:480px;
+    margin:0 0 34px;
+  }
+  .cta{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    padding:12px 20px;
+    border:1px solid var(--amber-dim);
+    border-radius:var(--radius);
+    text-decoration:none;
+    color:var(--amber);
+    transition:border-color .2s, background .2s, transform .2s;
+  }
+  .cta:hover{ border-color:var(--amber); background:rgba(234,181,74,.08); transform:translateY(-1px); }
+  .cta .arrow{ display:inline-block; animation:bob 1.6s ease-in-out infinite; }
+  @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(4px);} }
+
+  /* ---------- section heads ---------- */
+  h2{
+    font-size:clamp(24px, 3.4vw, 34px);
+    margin:0 0 44px;
+    font-weight:700;
+    max-width:560px;
+  }
+
+  /* ---------- world map ---------- */
+  .worldmap{ border-bottom:1px solid var(--border); }
+  .map-track{
+    position:relative;
+    display:flex;
+    align-items:flex-start;
+    gap:0;
+    padding:34px 0 12px;
+  }
+  .track-line-wrap{
+    position:absolute;
+    left:34px; right:34px; top:52px;
+    height:3px;
+    z-index:0;
+  }
+  .track-line{ position:absolute; inset:0; background:var(--border); border-radius:2px; }
+  .track-fill{ position:absolute; inset:0 auto 0 0; width:0%; background:var(--amber); border-radius:2px; transition:width .5s ease; }
+
+  .node{
+    position:relative; z-index:1;
+    flex:1 1 0;
+    background:none; border:none; color:inherit; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center;
+    gap:12px;
+    padding:0 6px;
+    font:inherit;
+  }
+  .node-dot{
+    width:68px; height:68px;
+    border-radius:50%;
+    background:var(--surface);
+    border:2px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    transition:border-color .2s, transform .2s, background .2s;
+  }
+  .node-dot svg{ width:28px; height:28px; stroke:var(--text-dim); transition:stroke .2s; }
+  .node:hover .node-dot{ border-color:var(--teal); transform:translateY(-2px); }
+  .node:hover .node-dot svg{ stroke:var(--teal); }
+  .node.active .node-dot{ border-color:var(--amber); background:rgba(234,181,74,.1); }
+  .node.active .node-dot svg{ stroke:var(--amber); }
+  .node:focus-visible .node-dot{ outline:2px solid var(--amber); outline-offset:3px; }
+  .node-year{ font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-dim); }
+  .node-title{ font-size:13px; font-weight:600; text-align:center; max-width:110px; }
+
+  .node-more{ cursor:default; opacity:.85; }
+  .node-more .node-dot{ border-style:dashed; border-color:var(--teal-dim); background:none; gap:4px; }
+  .node-more:hover .node-dot, .node-more:focus-visible .node-dot{ border-color:var(--teal); }
+  .node-more .node-title{ color:var(--text-dim); font-weight:500; }
+  .loading-dot{ width:5px; height:5px; border-radius:50%; background:var(--teal); animation:dot-pulse 1.2s ease-in-out infinite; }
+  .loading-dot:nth-child(2){ animation-delay:.15s; }
+  .loading-dot:nth-child(3){ animation-delay:.3s; }
+  @keyframes dot-pulse{ 0%,80%,100%{ opacity:.25; transform:scale(.8); } 40%{ opacity:1; transform:scale(1); } }
+  @media (prefers-reduced-motion: reduce){
+    .loading-dot{ animation:none; opacity:.7; }
+  }
+
+  .detail-panel{
+    margin-top:52px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:36px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:32px;
+  }
+  .detail-eyebrow{ font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--teal); margin:0 0 10px; }
+  .detail-panel h3{ font-size:24px; margin:0 0 14px; }
+  .detail-panel p.desc{ color:var(--text-dim); margin:0 0 20px; font-size:15px; }
+  .detail-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .detail-list li{ font-size:14px; padding-left:18px; position:relative; }
+  .detail-list li::before{ content:"›"; position:absolute; left:0; color:var(--amber); }
+  .tech-tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
+  .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    padding:5px 10px;
+    border:1px solid var(--border);
+    border-radius:20px;
+    color:var(--text-dim);
+  }
+
+  /* ---------- inventory ---------- */
+  .inv-groups{ display:grid; grid-template-columns:repeat(2, 1fr); gap:28px; }
+  .inv-group{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:24px; }
+  .inv-group-title{ font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--teal); margin:0 0 16px; text-transform:uppercase; letter-spacing:.05em; }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    font-size:13px;
+    padding:7px 12px;
+    background:var(--bg-2);
+    border:1px solid var(--border);
+    border-radius:8px;
+  }
+
+  /* ---------- credits ---------- */
+  .credits-list{ list-style:none; margin:0; padding:0; border-top:1px solid var(--border); }
+  .credits-list li{
+    display:flex; justify-content:space-between; gap:20px;
+    padding:20px 0; border-bottom:1px solid var(--border);
+    flex-wrap:wrap;
+  }
+  .credits-list .role{ font-weight:600; }
+  .credits-list .place{ color:var(--text-dim); font-size:14px; }
+  .credits-list .yr{ font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--amber); white-space:nowrap; }
+  .credits-internet .role{ display:inline-block; }
+  .credits-internet:hover .role{ animation:glitch .4s steps(2) infinite; }
+  @keyframes glitch{
+    0%{ text-shadow:2px 0 var(--red), -2px 0 var(--teal); transform:translate(0,0); }
+    50%{ text-shadow:-2px 0 var(--red), 2px 0 var(--teal); transform:translate(1px,-1px); }
+    100%{ text-shadow:2px 0 var(--red), -2px 0 var(--teal); transform:translate(-1px,1px); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .credits-internet:hover .role{ animation:none; }
+  }
+
+  .npc-dialogue{
+    margin-top:28px;
+    display:flex; align-items:flex-start; gap:16px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px 22px;
+    position:relative;
+  }
+  .npc-dialogue::before{
+    content:"";
+    position:absolute; top:-8px; left:36px;
+    width:14px; height:14px;
+    background:var(--surface);
+    border-left:1px solid var(--border);
+    border-top:1px solid var(--border);
+    transform:rotate(45deg);
+  }
+  .npc-avatar{
+    flex-shrink:0;
+    width:40px; height:40px;
+    border-radius:50%;
+    background:var(--bg-2);
+    border:1px solid var(--teal);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .npc-avatar svg{ width:20px; height:20px; stroke:var(--teal); }
+  .npc-name{ font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--teal); margin:0 0 6px; text-transform:uppercase; letter-spacing:.05em; }
+  .npc-line{ margin:0; font-size:14px; color:var(--text); }
+  .npc-line .cont{ color:var(--text-dim); font-family:'JetBrains Mono', monospace; font-size:11px; margin-left:6px; }
+
+  /* ---------- contact / footer ---------- */
+  .contact{ text-align:left; border-top:1px solid var(--border); }
+  .contact-links{ display:flex; flex-wrap:wrap; gap:14px; margin-top:8px; }
+  .contact-link{
+    display:flex; align-items:center; gap:10px;
+    text-decoration:none;
+    padding:14px 18px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    font-size:14px;
+    transition:border-color .2s, background .2s;
+  }
+  .contact-link:hover{ border-color:var(--amber); background:rgba(234,181,74,.06); }
+  .contact-link svg{ width:18px; height:18px; stroke:var(--amber); flex-shrink:0; }
+  footer .fine{ margin-top:56px; font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-dim); }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:760px){
+    section{ padding:64px 0; }
+    .map-track{ flex-direction:column; gap:28px; padding-top:8px; }
+    .track-line-wrap{ left:52px; top:34px; bottom:34px; right:auto; width:3px; height:auto; }
+    .node{ flex-direction:row; justify-content:flex-start; text-align:left; }
+    .node-title{ text-align:left; max-width:none; }
+    .detail-panel{ grid-template-columns:1fr; padding:24px; }
+    .inv-groups{ grid-template-columns:1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .cta .arrow{ animation:none; }
+  }
+
+  /* ---------- companion ---------- */
+  #void-cat{
+    position:fixed; top:0; left:0;
+    pointer-events:none;
+    z-index:999;
+  }
+  .void-bubble{
+    position:absolute;
+    bottom:40px; left:50%;
+    transform:translate(-50%, 6px);
+    background:var(--surface);
+    border:1.5px solid var(--amber);
+    border-radius:6px;
+    padding:8px 12px;
+    white-space:nowrap;
+    opacity:0;
+    transition:opacity .25s ease, transform .25s ease;
+  }
+  .void-bubble::after{
+    content:"";
+    position:absolute;
+    left:50%; top:100%;
+    transform:translateX(-50%);
+    border:6px solid transparent;
+    border-top-color:var(--amber);
+  }
+  .void-bubble.show{ opacity:1; transform:translate(-50%, 0); }
+  .void-bubble p{ margin:0; font-family:'Press Start 2P', monospace; font-size:9px; color:var(--text); line-height:1.6; }
+  .void-bubble .void-name{ color:var(--amber); }
+  .void-cursor{ display:inline-block; width:6px; height:9px; background:var(--teal); margin-left:2px; vertical-align:-1px; animation:blink 1s steps(1) infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .void-sprite{ position:relative; width:30px; height:14px; margin-left:-15px; margin-top:-10px; transition:transform .1s linear; }
+  .void-sprite.flip{ transform:scaleX(-1); }
+  .void-torso{ position:absolute; left:0; top:0; width:28px; height:14px; background:var(--surface); border:2px solid var(--amber); border-radius:7px; }
+  .void-head{ position:absolute; left:-6px; top:-9px; width:17px; height:14px; background:var(--surface); border:2px solid var(--amber); border-radius:5px 5px 4px 4px; }
+  .void-ear{ position:absolute; top:-6px; width:0; height:0; border-left:4px solid transparent; border-right:4px solid transparent; border-bottom:7px solid var(--amber); }
+  .void-ear.l{ left:-1px; transform:rotate(-10deg); }
+  .void-ear.r{ right:-1px; transform:rotate(10deg); }
+  .void-eye{ position:absolute; top:5px; width:2px; height:2px; border-radius:50%; background:var(--amber); }
+  .void-eye.l{ left:3px; }
+  .void-eye.r{ left:9px; }
+  .void-tail{ position:absolute; right:-4px; top:-2px; width:3px; height:15px; background:var(--amber); border-radius:2px; transform-origin:top center; animation:tail-sway 2.2s ease-in-out infinite; }
+  @keyframes tail-sway{ 0%,100%{ transform:rotate(16deg); } 50%{ transform:rotate(38deg); } }
+
+  .void-leg{ position:absolute; bottom:-9px; width:3px; height:10px; background:var(--amber); border-radius:2px; transform-origin:top center; }
+  .void-leg.fl{ left:1px; }
+  .void-leg.fr{ left:7px; }
+  .void-leg.bl{ left:18px; }
+  .void-leg.br{ left:24px; }
+  .void-sprite.walking .void-leg.fl, .void-sprite.walking .void-leg.br{ animation:leg-swing .42s ease-in-out infinite; }
+  .void-sprite.walking .void-leg.fr, .void-sprite.walking .void-leg.bl{ animation:leg-swing .42s ease-in-out infinite reverse; }
+  @keyframes leg-swing{ 0%,100%{ transform:rotate(-24deg); } 50%{ transform:rotate(24deg); } }
+  .void-sprite.walking .void-torso{ animation:bob .42s ease-in-out infinite; }
+  @keyframes bob{ 0%,50%,100%{ transform:translateY(0); } 25%,75%{ transform:translateY(-1.5px); } }
+  .void-sprite:not(.walking) .void-torso{ animation:breathe 2.6s ease-in-out infinite; }
+  @keyframes breathe{ 0%,100%{ transform:scaleY(1); } 50%{ transform:scaleY(1.06); } }
+
+  @media (prefers-reduced-motion: reduce){
+    .void-sprite.walking .void-leg, .void-sprite.walking .void-torso, .void-tail{ animation:none; }
+  }
+  @media (max-width:760px){
+    #void-cat{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="void-cat" aria-hidden="true">
+  <div class="void-bubble" id="void-bubble">
+    <p>hi my name is <span class="void-name">VOID</span><span class="void-cursor"></span></p>
+  </div>
+  <div class="void-sprite" id="void-sprite">
+    <div class="void-tail"></div>
+    <div class="void-torso">
+      <div class="void-head">
+        <div class="void-ear l"></div>
+        <div class="void-ear r"></div>
+        <div class="void-eye l"></div>
+        <div class="void-eye r"></div>
+      </div>
+    </div>
+    <div class="void-leg fl"></div>
+    <div class="void-leg fr"></div>
+    <div class="void-leg bl"></div>
+    <div class="void-leg br"></div>
+  </div>
+</div>
+
+<div class="topbar">
+  <span class="name pixel" style="font-size:11px;">ALBIN JOHN</span>
+  <div class="hp">
+    <span>STATUS</span>
+    <div class="hp-bar"><div class="hp-fill"></div></div>
+    <span>OPEN TO WORK</span>
+  </div>
+</div>
+
+<section class="hero">
+  <canvas id="proc-canvas"></canvas>
+  <div class="wrap hero-content">
+    <p class="eyebrow">SAVE FILE // GAME DEVELOPER</p>
+    <h1>Every world starts as noise.<br>My job is turning it into a <span class="glow">level</span>.</h1>
+    <p class="hero-sub">I build gameplay systems, procedural content, and co-op mechanics in Unity and Unreal — from stealth terrain generators to pixel-art combat. Currently finishing a CS degree in Graphics &amp; Gaming at Chandigarh University.</p>
+    <a href="#worldmap" class="cta">Enter the world map <span class="arrow">↓</span></a>
+  </div>
+</section>
+
+<section class="worldmap" id="worldmap">
+  <div class="wrap">
+    <p class="eyebrow">WORLD MAP</p>
+    <h2>Five levels, one campaign so far.</h2>
+
+    <div class="map-track" id="map-track">
+      <div class="track-line-wrap"><div class="track-line"></div><div class="track-fill" id="track-fill"></div></div>
+      <!-- nodes injected by JS -->
+    </div>
+
+    <div class="detail-panel" id="detail-panel"></div>
+  </div>
+</section>
+
+<section class="inventory">
+  <div class="wrap">
+    <p class="eyebrow">INVENTORY</p>
+    <h2>Equipped skills.</h2>
+    <div class="inv-groups">
+      <div class="inv-group">
+        <p class="inv-group-title">Languages</p>
+        <div class="chip-row">
+          <span class="chip">C#</span><span class="chip">C++</span><span class="chip">C</span>
+        </div>
+      </div>
+      <div class="inv-group">
+        <p class="inv-group-title">Engines &amp; tools</p>
+        <div class="chip-row">
+          <span class="chip">Unity</span><span class="chip">Unreal Engine</span><span class="chip">Blender</span>
+        </div>
+      </div>
+      <div class="inv-group">
+        <p class="inv-group-title">Game dev craft</p>
+        <div class="chip-row">
+          <span class="chip">Procedural generation</span><span class="chip">Level design</span><span class="chip">Gameplay scripting</span>
+        </div>
+      </div>
+      <div class="inv-group">
+        <p class="inv-group-title">Party skills</p>
+        <div class="chip-row">
+          <span class="chip">Problem solving</span><span class="chip">Teamwork</span><span class="chip">Communication</span><span class="chip">Quick learning</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="credits">
+  <div class="wrap">
+    <p class="eyebrow">CREDITS</p>
+    <h2>How I got here.</h2>
+    <ul class="credits-list">
+      <li>
+        <div><p class="role">B.E. Computer Science — Graphics &amp; Gaming</p><p class="place">Chandigarh University, Mohali, Punjab</p></div>
+        <span class="yr">2022–2026</span>
+      </li>
+      <li class="credits-internet">
+        <div><p class="role">The Internet</p><p class="place mono">3am YouTube tutorials, Stack Overflow tabs I never closed, and one very patient Discord server</p></div>
+        <span class="yr">∞</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<footer class="contact">
+  <div class="wrap" style="padding:96px 0 48px;">
+    <p class="eyebrow">CONTINUE?</p>
+    <h2>Let's build a world together.</h2>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:ajohn2004077@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        ajohn2004077@gmail.com
+      </a>
+      <a class="contact-link" href="https://itch.io/profile/albin1885" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M12 8v8"/></svg>
+        itch.io
+      </a>
+      <a class="contact-link" href="https://github.com/JohnAlbin077" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.15-1.11-1.46-1.11-1.46-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.93 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.9-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.83-2.34 4.68-4.57 4.92.36.31.68.92.68 1.85v2.74c0 .26.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+        GitHub
+      </a>
+      <a class="contact-link" href="https://www.linkedin.com/in/albin-john-a211022b2/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 9v8M7.5 6.2v.01M11.5 17V9M11.5 12.5c0-2 1.5-3.5 3.2-3.5S18 10 18 12.5V17"/></svg>
+        LinkedIn
+      </a>
+    </div>
+    <p class="fine">English · Hindi · Malayalam — last save: August 2026</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var levels = [
+    {
+      year:"2022", title:"Walk to Hell", eyebrow:"LEVEL 01 — 2D PIXEL PLATFORMER",
+      icon:"sword",
+      desc:"A 2D pixel-art Unity game built to nail the fundamentals: tight movement, readable combat, and a world that feels hand-drawn.",
+      bullets:[
+        "Developed original pixel-art assets from scratch",
+        "Built procedural movement mechanics for player traversal",
+        "Designed and coded a full combat system"
+      ],
+      tags:["Unity","C#","Pixel art","2D combat"]
+    },
+    {
+      year:"2023", title:"Tank Games", eyebrow:"LEVEL 02 — 3D COMBAT SIMULATION",
+      icon:"tank",
+      desc:"A 3D tank combat simulation exploring physics-driven movement and enemy behaviour, modelled and coded end to end.",
+      bullets:[
+        "Modelled tanks and set up physics-based driving",
+        "Built shooting systems with realistic recoil and impact",
+        "Designed AI opponents for engaging combat encounters"
+      ],
+      tags:["Unity","C#","Physics","Enemy AI"]
+    },
+    {
+      year:"2024", title:"Prison Escape", eyebrow:"LEVEL 03 — STEALTH, OPEN WORLD",
+      icon:"eye",
+      desc:"A stealth-based escape game where the terrain itself is never the same twice, built to reward careful, strategic movement.",
+      bullets:[
+        "Developed a procedural terrain generator for dynamic open-world layouts",
+        "Designed stealth mechanics that punish noise and reward patience",
+        "Modelled environment assets in Blender for Unreal Engine"
+      ],
+      tags:["Unreal Engine","Blender","Procedural terrain","Stealth AI"]
+    },
+    {
+      year:"2025", title:"CubeScape", eyebrow:"LEVEL 04 — CO-OP PUZZLE",
+      icon:"cube",
+      desc:"A local multiplayer 3D puzzle-platformer built around a single question: what if two players had to solve one cube together?",
+      bullets:[
+        "Built a cube interaction system using switches and pressure plates",
+        "Implemented hybrid keyboard-and-controller co-op controls",
+        "Tuned puzzle pacing for two players working in parallel"
+      ],
+      tags:["Unity","C#","Local co-op","Puzzle systems"]
+    },
+    {
+      year:"2025", title:"The Half Ritual", eyebrow:"LEVEL 05 — CURRENT · NARRATIVE ADVENTURE",
+      icon:"flame",
+      desc:"A narrative-driven Unity adventure about atmosphere as much as story — puzzle rooms designed to make players slow down and look.",
+      bullets:[
+        "Designed environments built around exploration and mood",
+        "Integrated assets and gameplay flow with a small team",
+        "Paced atmospheric puzzle levels around narrative beats"
+      ],
+      tags:["Unity","C#","Environment design","Narrative pacing"]
+    }
+  ];
+
+  var icons = {
+    sword:'<path d="M6 18 18 6M18 6h-4M18 6v4M9 15l-3 3M4.5 19.5l1-1"/>',
+    tank:'<rect x="4" y="11" width="14" height="5" rx="1"/><circle cx="7" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/><path d="M14 11V8h6M8 11V9"/>',
+    eye:'<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.6"/>',
+    cube:'<path d="M12 3 20 7v10l-8 4-8-4V7z"/><path d="M12 3v18M4 7l8 4 8-4"/>',
+    flame:'<path d="M12 2s5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 1.5-4C9 10 10 9 10 7c1 1 2 2 2 3.5C13.5 9 12 6 12 2z"/>'
+  };
+
+  var track = document.getElementById('map-track');
+  var panel = document.getElementById('detail-panel');
+  var fill = document.getElementById('track-fill');
+  var nodes = [];
+
+  levels.forEach(function(level, i){
+    var btn = document.createElement('button');
+    btn.className = 'node';
+    btn.setAttribute('aria-label', level.title + ', ' + level.year);
+    btn.innerHTML =
+      '<span class="node-dot"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">'+icons[level.icon]+'</svg></span>' +
+      '<span class="node-year mono">'+level.year+'</span>' +
+      '<span class="node-title">'+level.title+'</span>';
+    btn.addEventListener('click', function(){ select(i); });
+    track.appendChild(btn);
+    nodes.push(btn);
+  });
+
+  var moreNode = document.createElement('button');
+  moreNode.className = 'node node-more';
+  moreNode.type = 'button';
+  moreNode.setAttribute('aria-label', "World map note: a few more levels are loading in the background, this campaign doesn't have a finish line yet.");
+  moreNode.innerHTML =
+    '<span class="node-dot"><span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span></span>' +
+    '<span class="node-year mono">∞</span>' +
+    '<span class="node-title">more loading</span>';
+  moreNode.addEventListener('click', showMoreNote);
+  track.appendChild(moreNode);
+
+  function select(i){
+    nodes.forEach(function(n, idx){ n.classList.toggle('active', idx === i); });
+    moreNode.classList.remove('active');
+    fill.style.width = ((i) / (levels.length - 1) * 100) + '%';
+    var l = levels[i];
+    panel.innerHTML =
+      '<div><p class="detail-eyebrow mono">'+l.eyebrow+'</p><h3>'+l.title+'</h3><p class="desc">'+l.desc+'</p></div>' +
+      '<div><ul class="detail-list">' + l.bullets.map(function(b){ return '<li>'+b+'</li>'; }).join('') + '</ul>' +
+      '<div class="tech-tags">' + l.tags.map(function(t){ return '<span class="tag">'+t+'</span>'; }).join('') + '</div></div>';
+  }
+
+  function showMoreNote(){
+    nodes.forEach(function(n){ n.classList.remove('active'); });
+    moreNode.classList.add('active');
+    panel.innerHTML =
+      '<div style="grid-column:1 / -1;">' +
+      '<p class="detail-eyebrow mono">WORLD MAP NOTE</p>' +
+      '<h3>Still loading&hellip;</h3>' +
+      '<p class="desc">A few more levels are loading in the background — this campaign doesn\'t have a finish line yet.</p>' +
+      '</div>';
+  }
+
+  select(levels.length - 1);
+
+  var canvas = document.getElementById('proc-canvas');
+  var ctx = canvas.getContext('2d');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var t = 0;
+  var cell = 26;
+
+  function resize(){
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function color(v){
+    if(v > 0.35) return 'rgba(234,181,74,' + (v*0.5).toFixed(2) + ')';
+    if(v < -0.35) return 'rgba(79,169,147,' + (Math.abs(v)*0.5).toFixed(2) + ')';
+    return 'rgba(255,255,255,0.02)';
+  }
+
+  function draw(){
+    var cols = Math.ceil(canvas.width / cell) + 1;
+    var rows = Math.ceil(canvas.height / cell) + 1;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(var y = 0; y < rows; y++){
+      for(var x = 0; x < cols; x++){
+        var v = Math.sin(x*0.35 + t) * Math.cos(y*0.35 - t*0.8) + Math.sin((x+y)*0.18 + t*0.6) * 0.5;
+        ctx.fillStyle = color(v / 1.5);
+        ctx.fillRect(x*cell, y*cell, cell-2, cell-2);
+      }
+    }
+  }
+
+  if(reduced){
+    draw();
+  } else {
+    (function loop(){
+      t += 0.006;
+      draw();
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  var cat = document.getElementById('void-cat');
+  var sprite = document.getElementById('void-sprite');
+  var bubble = document.getElementById('void-bubble');
+  var isTouch = window.matchMedia('(max-width:760px)').matches;
+
+  if(cat && sprite && !isTouch){
+    var mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+    var catX = mouseX, catY = mouseY;
+    var trail = [];
+    var DELAY_MS = 220;
+    var OFFSET_X = 52;
+    var OFFSET_Y = 46;
+    var idleTimer = null;
+
+    function scheduleIdle(){
+      clearTimeout(idleTimer);
+      bubble.classList.remove('show');
+      idleTimer = setTimeout(function(){ bubble.classList.add('show'); }, 3000);
+    }
+
+    window.addEventListener('mousemove', function(e){
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      trail.push({ x:mouseX, y:mouseY, t:performance.now() });
+      if(trail.length > 150) trail.shift();
+      scheduleIdle();
+    });
+
+    function laggedTarget(){
+      if(trail.length === 0) return { x:mouseX, y:mouseY };
+      var goal = performance.now() - DELAY_MS;
+      for(var i = trail.length - 1; i >= 0; i--){
+        if(trail[i].t <= goal) return trail[i];
+      }
+      return trail[0];
+    }
+
+    if(reduced){
+      cat.style.transform = 'translate(' + (mouseX + OFFSET_X) + 'px,' + (mouseY + OFFSET_Y) + 'px)';
+      scheduleIdle();
+    } else {
+      (function catLoop(){
+        var target = laggedTarget();
+        var tx = target.x + OFFSET_X;
+        var ty = target.y + OFFSET_Y;
+        var dx = tx - catX;
+        var dy = ty - catY;
+        catX += dx * 0.18;
+        catY += dy * 0.18;
+        var speed = Math.hypot(dx, dy);
+        sprite.classList.toggle('walking', speed > 1.2);
+        if(dx > 0.6) sprite.classList.add('flip');
+        else if(dx < -0.6) sprite.classList.remove('flip');
+        cat.style.transform = 'translate(' + catX + 'px,' + catY + 'px)';
+        requestAnimationFrame(catLoop);
+      })();
+      scheduleIdle();
+    }
+  }
+})();
+</script>
+
+</body>
+</html>
