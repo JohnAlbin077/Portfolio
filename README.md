@@ -1,40 +1,64 @@
 # Albin John — Game Developer Portfolio
 
-A single self-contained `index.html` (HTML + CSS + JS, no build step, no dependencies
-beyond Google Fonts). Just open it in a browser — nothing to install.
+Interactive portfolio for a game developer. Live at **https://johnalbin077.github.io/Portfolio/**
 
-## Publish it on GitHub Pages (free, public URL)
+A single self-contained `index.html` (HTML + CSS + JS, no build step, no frameworks).
+The only external request is Google Fonts.
 
-1. Go to [github.com/new](https://github.com/new) and create a new repository.
-   - Name it whatever you like. If you name it exactly `JohnAlbin077.github.io`
-     (your GitHub username + `.github.io`), your site will live at
-     `https://johnalbin077.github.io` — no extra path. Any other name works too,
-     it'll just live at `https://johnalbin077.github.io/repo-name`.
-   - Set it to **Public**.
-2. Upload `index.html` to the repo:
-   - Easiest way: on the repo page, click **Add file → Upload files**, drag
-     `index.html` in, and commit.
-3. Turn on Pages:
-   - Go to **Settings → Pages**.
-   - Under "Build and deployment", set **Source** to `Deploy from a branch`.
-   - Set **Branch** to `main` and folder to `/ (root)`, then **Save**.
-4. Wait ~1 minute, then refresh that Pages settings page — it'll show your live
-   URL at the top.
+## Features
 
-## Or via git command line
+- Hero with a procedural pixel-grid background
+- **World map** of five projects: click a level to open its details; the "more loading" node shows a note that the campaign isn't finished
+- Project titles link to each game's page (itch.io / GitHub)
+- Skills section grouped by area
+- **VOID**, a small cat in the contact section that says hi on hover
+- Downloadable CV (nav bar, hero button, contact section)
+- Responsive layout (desktop, tablet, phone) and reduced-motion support
+- Favicon plus Open Graph / Twitter tags for link previews
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | The whole site |
+| `AlbinJohn_CV.pdf` | Resume linked from the "Resume" and "Download CV" buttons |
+| `og-image.png` | Preview image shown when the link is shared (1200×630) |
+| `README.md` | This file |
+
+Keep `index.html`, `AlbinJohn_CV.pdf` and `og-image.png` in the **same folder (repo root)**.
+The links use relative paths, so a missing file means a broken download or preview.
+
+## Run locally
+
+Open `index.html` in a browser. Nothing to install.
+
+## Deploy on GitHub Pages
+
+1. Create a **Public** repo (this one is `JohnAlbin077/Portfolio`).
+2. Upload `index.html`, `AlbinJohn_CV.pdf`, `og-image.png` and `README.md` to the repo root
+   (**Add file → Upload files**, then commit).
+3. Go to **Settings → Pages**, set Source to *Deploy from a branch*, Branch `main`, folder `/ (root)`, then Save.
+4. After 1–2 minutes the site is live at `https://johnalbin077.github.io/Portfolio/`.
+
+Or with git:
 
 ```bash
-git init
-git add index.html
-git commit -m "Add portfolio"
-git branch -M main
-git remote add origin https://github.com/JohnAlbin077/YOUR-REPO-NAME.git
-git push -u origin main
+git add index.html AlbinJohn_CV.pdf og-image.png README.md
+git commit -m "Update portfolio"
+git push
 ```
 
-Then follow step 3 above to enable Pages.
+## Editing content
 
-## Updating it later
+- **Projects** — the `projects` array near the bottom of `index.html` (name, year, description, tags, bullets, `url`).
+- **Social / contact links** — the `.socials` row and `.contact-email` in the contact section.
+- **CV** — replace `AlbinJohn_CV.pdf` with a new file of the same name.
+- **Colours** — the CSS variables in the `:root` blocks at the top of the `<style>` section (the last block wins; amber `--amber`, teal `--teal`).
+- **Share preview** — replace `og-image.png`. Social apps cache previews, so changes can take a while to appear.
 
-Just replace `index.html` in the repo (upload again, or `git add` + `git commit`
-+ `git push`) — GitHub Pages redeploys automatically within a minute or two.
+## Contact
+
+- Email: ajohn2004077@gmail.com
+- GitHub: https://github.com/JohnAlbin077
+- itch.io: https://itch.io/profile/albin1885
+- LinkedIn: https://www.linkedin.com/in/albin-john-a211022b2/
