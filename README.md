@@ -7,11 +7,12 @@ The only external request is Google Fonts.
 
 ## Features
 
-- Hero with a procedural pixel-grid background
-- **World map** of five projects: click a level to open its details; the "more loading" node shows a note that the campaign isn't finished
+- Hero and contact blocks share an animated pixel-grid background; the middle sections use a calmer dot texture with a tinted glow and outline watermark
+- **Game main menu** for the five projects: pick a level on the left and a narrator box on the right types out its story, tech tags and what I built; a "More loading…" entry says the campaign isn't finished
 - Project titles link to each game's page (itch.io / GitHub)
 - Skills section grouped by area
-- **VOID**, a small cat in the contact section that says hi on hover
+- **VOID**, a hand-drawn cat that roams the contact block, shows a name tag on hover and runs away when clicked
+- Credits card with a glitch-on-hover "thanks to the Internet" line
 - Downloadable CV (nav bar, hero button, contact section)
 - Responsive layout (desktop, tablet, phone) and reduced-motion support
 - Favicon plus Open Graph / Twitter tags for link previews

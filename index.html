@@ -245,15 +245,107 @@ footer.contact-section{position:relative;isolation:isolate;overflow:hidden;backg
 @keyframes cat-walk{0%,100%{transform:translateY(0) rotate(-1.5deg) scale(1.03,.96)}50%{transform:translateY(-4px) rotate(1.5deg) scale(.98,1.03)}}
 @media(prefers-reduced-motion:reduce){.roam-cat .cat-art{animation:none!important}}
 .roam-cat .cat-art{filter:drop-shadow(0 0 1px #0A0D16) drop-shadow(0 0 6px #0A0D16E6) drop-shadow(0 3px 0 #00000055)}
+
+/* ===== Game main menu (projects) ===== */
+.gm{margin-top:48px}
+.gm-frame{border:1px solid #2A3144;border-radius:16px;background:linear-gradient(160deg,#10151F,#0B0F18);overflow:hidden}
+.gm-bar{display:flex;justify-content:space-between;gap:16px;padding:13px 22px;border-bottom:1px solid #232A3B;font:9px 'Press Start 2P',var(--mono);color:#98A0B2;letter-spacing:.06em}
+.gm-bar b{color:var(--amber);font-weight:400}
+.gm-body{display:grid;grid-template-columns:minmax(300px,.78fr) 1.6fr}
+.gm-menu{display:flex;flex-direction:column;gap:12px;padding:24px 30px 24px 22px;border-right:1px solid #232A3B;background:#0A0E16}
+.gm-item{appearance:none;position:relative;display:grid;grid-template-columns:20px 34px minmax(0,1fr) auto;align-items:center;gap:6px;width:100%;min-height:60px;padding:0 16px 0 12px;text-align:left;font:inherit;color:#E8E8E2;background:linear-gradient(180deg,#1B2232,#151B29);border:1px solid #363E54;border-radius:10px;box-shadow:0 4px 0 #080B11;cursor:pointer;transition:transform .14s ease,background .14s ease,border-color .14s ease,box-shadow .14s ease,color .14s ease}
+.gm-cursor{font-size:11px;color:var(--amber);opacity:0;transform:translateX(-6px);transition:opacity .14s ease,transform .14s ease}
+.gm-num{font:9px 'Press Start 2P',var(--mono);color:#7F889B}
+.gm-name{font-weight:700;font-size:18px;letter-spacing:-.02em;line-height:1.15}
+.gm-year{font:11px var(--mono);color:#8D96A8}
+.gm-item:hover{border-color:var(--amber);transform:translateX(5px)}
+.gm-item:hover .gm-cursor,.gm-item:focus-visible .gm-cursor{opacity:1;transform:none}
+.gm-item:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.gm-item.active{background:var(--amber);border-color:var(--amber);color:#0B0F17;transform:translateX(9px);box-shadow:0 4px 0 #8F7029}
+.gm-item.active .gm-cursor{opacity:1;transform:none;color:#0B0F17}
+.gm-item.active .gm-num,.gm-item.active .gm-year{color:#3A3014}
+.gm-item:active{transform:translateX(9px) translateY(3px);box-shadow:0 1px 0 #8F7029}
+.gm-more{background:transparent;border-style:dashed;border-color:#4A5268;box-shadow:none;color:#98A0B2}
+.gm-more .gm-name{font-weight:500}
+.gm-more.active{background:#1A2030;border-color:var(--amber);color:var(--amber);box-shadow:none}
+.gm-more.active .gm-num{color:var(--amber)}
+.gm-dots{display:inline-flex;gap:3px;margin-left:8px;vertical-align:middle}
+.gm-dots i{width:4px;height:4px;border-radius:50%;background:currentColor;animation:gm-dot 1.2s ease-in-out infinite}
+.gm-dots i:nth-child(2){animation-delay:.18s}.gm-dots i:nth-child(3){animation-delay:.36s}
+@keyframes gm-dot{0%,100%{opacity:.25}50%{opacity:1}}
+.gm-narr{position:relative;min-height:500px;padding:32px 38px 36px;display:flex;flex-direction:column;align-items:flex-start;gap:18px;overflow:hidden;background:radial-gradient(ellipse at 85% 100%,#E8B85B10,transparent 55%)}
+.gm-narr>*{position:relative;z-index:1}
+.gm-top{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font:10px 'Press Start 2P',var(--mono)}
+.gm-chip{background:var(--amber);color:#0B0F17;padding:7px 9px;border-radius:4px}
+.gm-chip-dim{background:#2A3144;color:#D9DFE8}
+.gm-sub{color:#9AA2B4}
+.gm-narr h3{margin:0;font-size:clamp(32px,4.2vw,48px);line-height:1.02;letter-spacing:-.04em}
+.gm-say{position:relative;width:100%;max-width:640px;margin-top:6px;padding:24px 22px 18px;border:1px solid #30374A;border-left:3px solid var(--amber);border-radius:10px;background:#0D121D}
+.gm-say-tag{position:absolute;top:-10px;left:16px;padding:4px 8px;border:1px solid #30374A;border-radius:5px;background:#121724;font:8px 'Press Start 2P',var(--mono);color:var(--teal)}
+.gm-line{margin:0;min-height:3.3em;font-size:17px;line-height:1.65;color:#E2E4EA}
+.gm-caret{display:inline-block;width:8px;height:1.05em;margin:0 1px;vertical-align:-3px;background:var(--teal);animation:caret-blink 1s steps(1) infinite}
+.gm-t-rest{visibility:hidden}
+.gm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gm-narr .tags{margin:0}
+.gm-built{width:100%;max-width:640px}
+.gm-built-h{display:block;margin-bottom:10px;font:9px 'Press Start 2P',var(--mono);color:#98A0B2}
+.gm-built ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.gm-built li{position:relative;padding-left:20px;font-size:15px;line-height:1.5;color:#D3D7E0}
+.gm-built li:before{content:"▸";position:absolute;left:0;color:var(--amber)}
+.gm-play{display:inline-flex;align-items:center;gap:10px;margin-top:4px;padding:14px 20px;border-radius:8px;background:var(--amber);color:#0B0F17;font:700 13px var(--sans);letter-spacing:.04em;text-decoration:none;box-shadow:0 4px 0 #8F7029;transition:transform .12s ease,box-shadow .12s ease}
+.gm-play:hover{transform:translateY(2px);box-shadow:0 2px 0 #8F7029}
+.gm-play:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.gm-word{position:absolute!important;right:22px;bottom:6px;z-index:0!important;font-weight:800;font-size:clamp(64px,9vw,130px);line-height:1;letter-spacing:-.05em;color:var(--amber);opacity:.07;pointer-events:none;user-select:none}
+@media(max-width:900px){
+ .gm-body{grid-template-columns:1fr}
+ .gm-menu{border-right:0;border-bottom:1px solid #232A3B;padding:20px 24px 22px 18px}
+ .gm-item{min-height:54px}.gm-name{font-size:17px}
+ .gm-narr{min-height:0;padding:28px 22px 32px}
+ .gm-bar-hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){.gm-item,.gm-cursor,.gm-play{transition:none}.gm-dots i,.gm-caret{animation:none}}
+.gm-more.active .gm-cursor{color:var(--amber)}
+
+/* ---- phone ergonomics: bigger tap targets, no tiny text ---- */
+@media(max-width:760px){
+ .nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+ .nav-links{gap:2px}
+ .brand,.logo,header a:first-child{min-height:44px}
+ .socials a,.hero-actions .button,.button{min-height:48px}
+ .contact-email{display:inline-block;padding:10px 0;min-height:44px}
+ .project-link{display:inline-block;padding:6px 0}
+ .footer-bottom a,.back-top,a[href="#home"]{display:inline-flex;align-items:center;min-height:44px}
+ .tag{font-size:11px!important;padding:7px 9px!important}
+ .eyebrow{font-size:10px!important}
+ .gm-chip,.gm-sub{font-size:11px}
+ .gm-say-tag{font-size:9px}
+ .gm-built-h{font-size:10px}
+ .gm-play{min-height:48px}
+}
+.cat-yard{display:none}
+@media(max-width:760px){.cat-yard{display:block;height:84px}}
+@media(max-width:760px){.socials a{display:inline-flex;align-items:center}}
+
+/* ===== middle sections: calm dot-matrix + tinted glow + outline watermark (hero & contact keep the animated grid) ===== */
+.content-section{position:relative;isolation:isolate;overflow-x:clip}
+.content-section:before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background-image:radial-gradient(circle,#AEB6C826 1.1px,transparent 1.6px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse 75% 85% at 82% 18%,#000 0%,transparent 78%);mask-image:radial-gradient(ellipse 75% 85% at 82% 18%,#000 0%,transparent 78%)}
+.content-section:after{content:attr(data-word);position:absolute;right:max(24px,calc((100vw - 1160px)/2));top:34px;z-index:-1;pointer-events:none;user-select:none;font-weight:800;font-size:clamp(84px,14vw,210px);line-height:.9;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px var(--sec-line,#E8B85B30);white-space:nowrap}
+#work{--sec-line:#E8B85B33;--sec-glow:#E8B85B}
+#skills{--sec-line:#68C8B833;--sec-glow:#68C8B8}
+#about{--sec-line:#A48BF433;--sec-glow:#A48BF4}
+#work,#skills,#about{background:radial-gradient(circle 560px at 80% 16%,color-mix(in srgb,var(--sec-glow) 12%,transparent),transparent),radial-gradient(circle 440px at 4% 82%,color-mix(in srgb,var(--sec-glow) 6%,transparent),transparent)}
+.content-section .wrap{position:relative}
+@media(max-width:760px){.content-section:after{font-size:clamp(54px,17vw,92px);top:6px;right:12px;opacity:.9}.content-section:before{background-size:20px 20px}}
+@media(prefers-reduced-motion:reduce){.content-section:before,.content-section:after{transition:none}}
 </style>
 </head>
 <body>
 <header class="topbar"><div class="wrap nav-inner"><a class="brand" href="#home"><span>AJ</span> ALBIN JOHN</a><nav class="nav-links" aria-label="Main navigation"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a href="AlbinJohn_CV.pdf" download>Resume</a></nav><a class="nav-cta" href="#contact">LET'S TALK ↗</a></div></header>
 <main id="home">
 <section class="hero"><canvas id="proc-canvas" data-proc aria-hidden="true"></canvas><div class="wrap hero-grid"><div><div class="eyebrow">Game developer · India</div><h1>From abstract ideas <br>to <span class="highlight">playable worlds.</span></h1><p class="hero-copy">I build gameplay systems, procedural worlds, and co-op mechanics in Unity and Unreal. I’m drawn to the moment a clever system turns into a memorable player experience.</p><div class="hero-actions"><a class="button primary" href="#work">EXPLORE MY WORK <span class="arrow">↘</span></a><a class="button secondary" href="#contact">GET IN TOUCH <span class="arrow">↗</span></a><a class="button secondary" href="AlbinJohn_CV.pdf" download>DOWNLOAD CV <span class="arrow">↓</span></a></div></div><aside class="hero-side"><div class="availability"><span class="dot"></span> Building things, one system at a time</div><div><div class="side-label">Main tools</div><div class="side-value">Unity · Unreal</div></div><div><div class="side-label">I care about</div><div class="side-value">Systems that reward curiosity</div></div><div><div class="side-label">Currently exploring</div><div class="side-value">Gameplay engineering</div></div><div><div class="side-label">Languages</div><div class="side-value">C# · C++ · Python</div></div></aside></div></section>
-<section class="content-section reveal" id="work"><div class="wrap"><div class="section-head"><div><div class="eyebrow" style="color:#D8B45A">World map · 01—05</div><h2>Five levels,<br>one campaign so far.</h2></div><p class="section-note">Every project is another stop on the map — different mechanics, new systems, and more worlds to build.</p></div><div class="world-map" aria-label="Project world map"><div class="world-map-track" aria-hidden="true"></div><div class="world-map-stops" id="world-map-stops"></div></div><div class="world-detail-shell"><div class="world-detail-kicker"><span class="detail-pulse"></span><span id="detail-kicker">LEVEL 01 / UNLOCKED</span><span class="detail-rule"></span><span id="detail-count">01 OF 05</span></div><div class="work-grid world-detail" id="project-grid" aria-live="polite" aria-atomic="true"></div><div class="world-detail-footer"><span>SELECT A LEVEL TO VIEW ITS BUILD NOTES</span><span>↳ CAMPAIGN LOG</span></div></div><div class="world-map-note" id="world-map-note" style="display:none"><div class="eyebrow">World map note</div><h3>Still loading…</h3><p>A few more levels are loading in the background — this campaign doesn't have a finish line yet.</p></div></div></section>
-<section class="content-section reveal" id="skills"><div class="wrap"><div class="section-head"><div><div class="eyebrow">The toolkit</div><h2>What I bring<br>to the build.</h2></div></div><div class="skills-layout"><p class="skills-intro">From the first prototype to the systems that hold a game together, I enjoy making mechanics clear, responsive, and fun to learn.</p><div class="skill-groups"><div class="skill-row"><h3 class="craft-label">Game dev craft</h3><div class="skill-chips"><span>Procedural generation</span><span>Level design</span><span>Gameplay scripting</span></div></div><div class="skill-row"><h3>Languages</h3><div class="skill-chips"><span>C#</span><span>C++</span><span>Python</span></div></div><div class="skill-row"><h3>Engines & tools</h3><div class="skill-chips"><span>Unity</span><span>Unreal Engine</span><span>Blender</span><span>Git / GitHub</span></div></div><div class="skill-row"><h3>Game systems</h3><div class="skill-chips"><span>Gameplay programming</span><span>Procedural generation</span><span>AI systems</span><span>Combat</span><span>Physics</span><span>Local multiplayer</span><span>Puzzle design</span><span>Debugging</span></div></div><div class="skill-row"><h3>Collaboration</h3><div class="skill-chips"><span>Problem solving</span><span>Teamwork</span><span>Communication</span><span>Quick learning</span></div></div></div></div></div></section>
-<section class="content-section reveal" id="about"><div class="wrap"><div class="section-head"><div><div class="eyebrow">A little context</div><h2>Still curious.<br>Always building.</h2></div></div><div class="education"><div><div class="edu-date">2022 — 2026</div><h3>B.E. Computer Science<br>— Graphics & Gaming</h3><p>Chandigarh University · Mohali, Punjab</p></div><div class="quote-card" tabindex="0"><p class="glitch" data-text="Special thanks to the Internet, for answering every “why isn’t this working?” at 3 AM.">Special thanks to the Internet, for answering every “why isn’t this working?” at 3 AM.</p><span>Credits / the Internet</span></div></div></div></section>
+<section class="content-section reveal" id="work" data-word="LEVELS"><div class="wrap"><div class="section-head"><div><div class="eyebrow" style="color:#D8B45A">Main menu · 01—05</div><h2>Five levels,<br>one campaign so far.</h2></div><p class="section-note">Every project is another level — pick one and let the narrator tell the story.</p></div><div class="gm"><div class="gm-frame"><div class="gm-bar"><span><b>ALBIN JOHN</b> ▸ CAMPAIGN</span><span class="gm-bar-hint">▲ ▼ SELECT LEVEL</span></div><div class="gm-body"><nav class="gm-menu" id="gm-menu" aria-label="Projects"></nav><div class="gm-narr" id="project-grid" aria-live="polite"></div></div></div></div></div></section>
+<section class="content-section reveal" id="skills" data-word="SKILLS"><div class="wrap"><div class="section-head"><div><div class="eyebrow">The toolkit</div><h2>What I bring<br>to the build.</h2></div></div><div class="skills-layout"><p class="skills-intro">From the first prototype to the systems that hold a game together, I enjoy making mechanics clear, responsive, and fun to learn.</p><div class="skill-groups"><div class="skill-row"><h3 class="craft-label">Game dev craft</h3><div class="skill-chips"><span>Procedural generation</span><span>Level design</span><span>Gameplay scripting</span></div></div><div class="skill-row"><h3>Languages</h3><div class="skill-chips"><span>C#</span><span>C++</span><span>Python</span></div></div><div class="skill-row"><h3>Engines & tools</h3><div class="skill-chips"><span>Unity</span><span>Unreal Engine</span><span>Blender</span><span>Git / GitHub</span></div></div><div class="skill-row"><h3>Game systems</h3><div class="skill-chips"><span>Gameplay programming</span><span>Procedural generation</span><span>AI systems</span><span>Combat</span><span>Physics</span><span>Local multiplayer</span><span>Puzzle design</span><span>Debugging</span></div></div><div class="skill-row"><h3>Collaboration</h3><div class="skill-chips"><span>Problem solving</span><span>Teamwork</span><span>Communication</span><span>Quick learning</span></div></div></div></div></div></section>
+<section class="content-section reveal" id="about" data-word="ABOUT"><div class="wrap"><div class="section-head"><div><div class="eyebrow">A little context</div><h2>Still curious.<br>Always building.</h2></div></div><div class="education"><div><div class="edu-date">2022 — 2026</div><h3>B.E. Computer Science<br>— Graphics & Gaming</h3><p>Chandigarh University · Mohali, Punjab</p></div><div class="quote-card" tabindex="0"><p class="glitch" data-text="Special thanks to the Internet, for answering every “why isn’t this working?” at 3 AM.">Special thanks to the Internet, for answering every “why isn’t this working?” at 3 AM.</p><span>Credits / the Internet</span></div></div></div></section>
 </main>
 <footer class="contact-section" id="contact"><canvas class="proc-canvas" data-proc aria-hidden="true"></canvas><button class="roam-cat" id="roam-cat" type="button" tabindex="-1" aria-hidden="true"><span class="roam-tip" role="status">hi my name is <span class="void-name">VOID</span><i class="caret"></i></span><span class="roam-flip"><svg class="cat-art" viewBox="0 0 120 84" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path d="M25 62 C6 62 3 36 17 24 C24 18 33 22 31 30" stroke="#2B2622" stroke-width="9.5"/>
@@ -272,7 +364,7 @@ footer.contact-section{position:relative;isolation:isolate;overflow:hidden;backg
 <path d="M88 64.5 q-3 4 -6.5 1.2 M88 64.5 q3 4 6.5 1.2" stroke="#2B2622" stroke-width="1.6"/>
 <path d="M68 62 L59 60.5 M68 66 L59.5 67.5 M108 62 L120 59 M108 66 L120 69" stroke="#2B2622" stroke-width="1.3"/>
 <path d="M64 77 q5 -6 10 0 M78 77 q5 -6 10 0" fill="#F2ECDF" stroke="#2B2622" stroke-width="2"/>
-</svg></span></button><div class="wrap"><div class="contact-top"><div><div class="eyebrow">Have a good problem?</div><h2>Let's make<br>something <span>playable.</span></h2></div><div><p class="contact-copy">Interested in game development, gameplay programming, or collaborating on an interesting idea? I’d love to hear from you.</p><a class="contact-email" href="mailto:ajohn2004077@gmail.com">ajohn2004077@gmail.com ↗</a><div class="socials"><a href="https://github.com/JohnAlbin077" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href="https://itch.io/profile/albin1885" target="_blank" rel="noopener noreferrer">ITCH.IO ↗</a><a href="https://www.linkedin.com/in/albin-john-a211022b2/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a href="AlbinJohn_CV.pdf" download>RESUME ↓</a></div></div></div><div class="footer-bottom"><span>© <span id="year"></span> Albin John</span><span>Designed with intent · Built for the web</span><a href="#home">Back to top ↑</a></div></div></footer>
+</svg></span></button><div class="wrap"><div class="contact-top"><div><div class="eyebrow">Have a good problem?</div><h2>Let's make<br>something <span>playable.</span></h2></div><div><p class="contact-copy">Interested in game development, gameplay programming, or collaborating on an interesting idea? I’d love to hear from you.</p><a class="contact-email" href="mailto:ajohn2004077@gmail.com">ajohn2004077@gmail.com ↗</a><div class="socials"><a href="https://github.com/JohnAlbin077" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href="https://itch.io/profile/albin1885" target="_blank" rel="noopener noreferrer">ITCH.IO ↗</a><a href="https://www.linkedin.com/in/albin-john-a211022b2/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a href="AlbinJohn_CV.pdf" download>RESUME ↓</a></div></div></div><div class="cat-yard" id="cat-yard" aria-hidden="true"></div><div class="footer-bottom"><span>© <span id="year"></span> Albin John</span><span>Designed with intent · Built for the web</span><a href="#home">Back to top ↑</a></div></div></footer>
 <script>
 const projects=[
 {year:"2022",name:"Walk to Hell",url:"https://github.com/JohnAlbin077/WalkToHell",type:"2D pixel platformer",desc:"A pixel-art Unity game focused on tight movement, readable combat, and a world that feels hand-crafted.",tags:["Unity","C#","Pixel art","2D combat"],bullets:["Created original pixel-art assets","Built player traversal and movement mechanics","Designed and coded a combat system"],word:"HELL",status:"Platformer"},
@@ -281,41 +373,61 @@ const projects=[
 {year:"2025",name:"CubeScape",url:"https://ashmitb197.itch.io/cubescape",type:"Local co-op puzzle",desc:"A 3D puzzle-platformer built around one question: what if two players had to solve one cube together?",tags:["Unity","C#","Local co-op","Puzzle systems"],bullets:["Built cube interactions with switches and pressure plates","Implemented keyboard-and-controller co-op controls","Tuned puzzle pacing for two players"],word:"TOGETHER",status:"Co-op"},
 {year:"2025",name:"The Half Ritual",url:"https://lightup12.itch.io/the-half-ritual",type:"Narrative adventure · current",desc:"A narrative-driven Unity adventure where atmosphere and puzzle rooms encourage players to slow down and look closer.",tags:["Unity","C#","Environment design","Narrative"],bullets:["Designed exploration-led environments","Integrated assets and gameplay flow with a small team","Paced atmospheric puzzle levels around narrative beats"],word:"RITUAL",status:"In progress"}
 ];
-const grid=document.getElementById('project-grid');
-const mapStops=document.getElementById('world-map-stops');
-const mapIcons=[
-`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18 18 5M10 5h8v8"/><path d="M5 13v5h5"/></svg>`,
-`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h11l3 4v4H6a2 2 0 0 1-2-2V8Z"/><path d="M15 8V5h4M8 16v2M16 16v2"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/></svg>`,
-`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.8"/><path d="M12 9.2v5.6"/></svg>`,
-`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 8 4.6v9.2l-8 4.6-8-4.6V7.4l8-4.6Z"/><path d="m4.3 7.6 7.7 4.5 7.7-4.5M12 12.1v9"/></svg>`,
-`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.8 2.2c.7 3.6-1.7 5.1-3.2 7.2-1.2 1.7-1.5 3.3-.7 4.8.4-1.7 1.5-2.7 2.8-3.5-.2 2.4 2.4 3.4 2.4 5.8 0 1.9-1.1 3.2-2.8 3.2-2.6 0-4.5-2-4.5-4.9 0-2.5 1.2-4.5 3.1-6.5 1.5-1.6 2.7-3.2 2.9-6.1Z"/><path d="M15.1 7.1c2.5 2.2 4.1 4.7 4.1 7.8 0 3.4-2.6 6.1-6.1 6.1"/></svg>`
-];
-function renderProject(i){
- const p=projects[i];
- grid.innerHTML='';
- const card=document.createElement('article');card.className='project';card.id=`project-${i+1}`;
- card.innerHTML=`<div class="project-visual"><span class="visual-index">WORLD / 0${i+1}</span><div class="visual-shape"></div><span class="visual-word">${p.word}</span></div><div class="project-body"><div class="project-top"><span class="project-year">${p.year} / LEVEL ${String(i+1).padStart(2,'0')}</span><span class="status">${p.status}</span></div><h3><a class="project-link" href="${p.url}" target="_blank" rel="noopener noreferrer">${p.name}<span class="project-link-arrow" aria-hidden="true"> ↗</span></a></h3><p>${p.desc}</p><div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div><details class="project-details" open><summary>WHAT I BUILT</summary><ul>${p.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></details></div>`;
- grid.appendChild(card);
- document.getElementById('detail-kicker').textContent=`LEVEL ${String(i+1).padStart(2,'0')} / ${p.status.toUpperCase()}`;
- document.getElementById('detail-count').textContent=`${String(i+1).padStart(2,'0')} OF ${String(projects.length).padStart(2,'0')}`;
- document.querySelectorAll('.map-stop[data-project]').forEach(n=>{const active=Number(n.dataset.project)===i;n.classList.toggle('active',active);n.setAttribute('aria-pressed',String(active));});
- moreStop.classList.remove('active');moreStop.setAttribute('aria-pressed','false');
- document.querySelector('.world-detail-shell').style.display='';
- document.getElementById('world-map-note').style.display='none';
+const menu=document.getElementById('gm-menu');
+const narr=document.getElementById('project-grid');
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MORE=projects.length;
+let typer=null,current=-1;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function narrate(el,text){
+ clearInterval(typer);
+ if(reduceMotion){el.innerHTML='<span aria-hidden="true">'+esc(text)+'</span><i class="gm-caret" aria-hidden="true"></i>';return}
+ el.innerHTML='<span class="gm-t-done" aria-hidden="true"></span><i class="gm-caret" aria-hidden="true"></i><span class="gm-t-rest" aria-hidden="true">'+esc(text)+'</span>';
+ const done=el.querySelector('.gm-t-done'),rest=el.querySelector('.gm-t-rest');let n=0;
+ typer=setInterval(()=>{n+=1;done.textContent=text.slice(0,n);rest.textContent=text.slice(n);if(n>=text.length)clearInterval(typer)},16);
 }
-projects.forEach((p,i)=>{
- const stop=document.createElement('button');stop.type='button';stop.className='map-stop';stop.dataset.project=i;stop.setAttribute('aria-label',`View ${p.name}, ${p.year}`);stop.setAttribute('aria-pressed','false');stop.innerHTML=`<span class="map-node" aria-hidden="true"><span class="map-node-icon">${mapIcons[i]}</span><span class="map-node-index">0${i+1}</span></span><span class="map-year">${p.year}</span><span class="map-name">${p.name}</span>`;
- stop.addEventListener('click',()=>renderProject(i));stop.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();mapStops.querySelectorAll('.map-stop[data-project]')[Math.min(i+1,projects.length-1)].focus()}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();mapStops.querySelectorAll('.map-stop[data-project]')[Math.max(i-1,0)].focus()}});
- mapStops.appendChild(stop);
+function select(i,opts){
+ current=i;
+ menu.querySelectorAll('.gm-item').forEach(b=>{const on=Number(b.dataset.i)===i;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+ let say;
+ if(i===MORE){
+  narr.innerHTML='<div class="gm-top"><span class="gm-chip gm-chip-dim">NOTICE</span><span class="gm-sub">LOADING IN BACKGROUND</span></div><h3>Still loading…</h3><div class="gm-say"><span class="gm-say-tag">NARRATOR</span><span class="gm-sr">A few more levels are loading in the background — this campaign doesn\'t have a finish line yet.</span><p class="gm-line"></p></div><span class="gm-word" aria-hidden="true">∞</span>';
+  narrate(narr.querySelector('.gm-line'),"A few more levels are loading in the background — this campaign doesn't have a finish line yet.");
+ }else{
+  const p=projects[i],host=new URL(p.url).hostname.includes('github')?'GITHUB':'ITCH.IO';
+  narr.innerHTML='<div class="gm-top"><span class="gm-chip">LEVEL '+String(i+1).padStart(2,'0')+'</span><span class="gm-sub">'+esc(p.status.toUpperCase())+' · '+p.year+'</span></div>'
+   +'<h3><a class="project-link" href="'+p.url+'" target="_blank" rel="noopener noreferrer">'+esc(p.name)+'<span class="project-link-arrow" aria-hidden="true"> ↗</span></a></h3>'
+   +'<div class="gm-say"><span class="gm-say-tag">NARRATOR</span><span class="gm-sr">'+esc(p.desc)+'</span><p class="gm-line"></p></div>'
+   +'<div class="tags">'+p.tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</div>'
+   +'<div class="gm-built"><span class="gm-built-h">WHAT I BUILT</span><ul>'+p.bullets.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'
+   +'<a class="gm-play" href="'+p.url+'" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> OPEN ON '+host+' <span aria-hidden="true">↗</span></a>'
+   +'<span class="gm-word" aria-hidden="true">'+esc(p.word)+'</span>';
+  narrate(narr.querySelector('.gm-line'),p.desc);
+ }
+ if(opts&&opts.scroll&&window.innerWidth<900){const r=narr.getBoundingClientRect();if(r.top>window.innerHeight*.6||r.bottom<0)narr.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'})}
+}
+projects.forEach((p,k)=>{
+ const b=document.createElement('button');b.type='button';b.className='gm-item';b.dataset.i=k;
+ b.innerHTML='<span class="gm-cursor" aria-hidden="true">▶</span><span class="gm-num" aria-hidden="true">'+String(k+1).padStart(2,'0')+'</span><span class="gm-name">'+esc(p.name)+'</span><span class="gm-year">'+p.year+'</span>';
+ menu.appendChild(b);
 });
-const moreStop=document.createElement('button');moreStop.type='button';moreStop.className='map-stop loading';moreStop.setAttribute('aria-pressed','false');moreStop.setAttribute('aria-label','More levels loading in the background');moreStop.innerHTML='<span class="map-node" aria-hidden="true"><span class="loading-dots"><i></i><i></i><i></i></span></span><span class="map-year">∞</span><span class="map-name">more loading</span>';mapStops.appendChild(moreStop);
-moreStop.addEventListener('click',()=>{
- document.querySelectorAll('.map-stop[data-project]').forEach(n=>{n.classList.remove('active');n.setAttribute('aria-pressed','false');});
- moreStop.classList.add('active');moreStop.setAttribute('aria-pressed','true');
- document.querySelector('.world-detail-shell').style.display='none';
- document.getElementById('world-map-note').style.display='block';
+const moreBtn=document.createElement('button');moreBtn.type='button';moreBtn.className='gm-item gm-more';moreBtn.dataset.i=MORE;
+moreBtn.innerHTML='<span class="gm-cursor" aria-hidden="true">▶</span><span class="gm-num" aria-hidden="true">∞</span><span class="gm-name">More loading<span class="gm-dots" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="gm-year"></span>';
+menu.appendChild(moreBtn);
+const items=[...menu.querySelectorAll('.gm-item')];
+items.forEach((b,k)=>{
+ b.addEventListener('click',()=>select(k,{scroll:true}));
+ b.addEventListener('focus',()=>{if(current!==k)select(k)});
+ if(window.matchMedia('(hover: hover) and (pointer: fine)').matches)b.addEventListener('mouseenter',()=>{if(current!==k)select(k)});
+ b.addEventListener('keydown',e=>{
+  let t=null;
+  if(e.key==='ArrowDown'||e.key==='ArrowRight')t=Math.min(k+1,items.length-1);
+  else if(e.key==='ArrowUp'||e.key==='ArrowLeft')t=Math.max(k-1,0);
+  else if(e.key==='Home')t=0;else if(e.key==='End')t=items.length-1;
+  if(t!==null){e.preventDefault();items[t].focus()}
+ });
 });
-renderProject(0);
+select(0);
 document.getElementById('year').textContent=new Date().getFullYear();
 
 // Animated procedural pixel-field, inspired by the original portfolio background.
@@ -356,7 +468,8 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
  const rnd=(a,b)=>a+Math.random()*(b-a);
  const area=()=>({w:foot.clientWidth,h:foot.clientHeight});
  function avoid(){const f=foot.getBoundingClientRect();return[...foot.querySelectorAll('.contact-email,.socials a,.contact-copy')].map(el=>{const r=el.getBoundingClientRect();return{l:r.left-f.left-CW-8,r:r.right-f.left+8,t:r.top-f.top-CH-8,b:r.bottom-f.top+8}})}
- function spot(){const a=area(),av=avoid();let p;for(let i=0;i<30;i++){p={x:rnd(PAD,Math.max(PAD,a.w-CW-PAD)),y:rnd(PAD+20,Math.max(PAD+20,a.h-CH-PAD-50))};if(!av.some(r=>p.x>r.l&&p.x<r.r&&p.y>r.t&&p.y<r.b))return p}return p}
+ function spot(){const a=area(),yard=document.getElementById('cat-yard');if(yard&&yard.offsetHeight>0){const f=foot.getBoundingClientRect(),y0=yard.getBoundingClientRect();return{x:rnd(PAD,Math.max(PAD,a.w-CW-PAD)),y:y0.top-f.top+rnd(0,Math.max(0,y0.height-CH))}}
+ const av=avoid();let p;for(let i=0;i<30;i++){p={x:rnd(PAD,Math.max(PAD,a.w-CW-PAD)),y:rnd(PAD+20,Math.max(PAD+20,a.h-CH-PAD-50))};if(!av.some(r=>p.x>r.l&&p.x<r.r&&p.y>r.t&&p.y<r.b))return p}return p}
  function place(){cat.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)'}
  function mode(m){state=m==='sit'?'sit':'walk';cat.classList.remove('sit','walk','run');cat.classList.add(m)}
  function face(dx){cat.classList.toggle('left',dx<0)}
@@ -389,6 +502,7 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
    place();
   }else{
    wait-=dt*1000;
+   if(!hover&&!flee&&!(document.getElementById('cat-yard')||{offsetHeight:0}).offsetHeight&&avoid().some(r=>x>r.l&&x<r.r&&y>r.t&&y<r.b)){wander();return}
    if(wait<=0&&!hover)wander();
   }
  }
